@@ -4,7 +4,7 @@
  */
 const WIZARD_FAMILIES = {
   A: { title: "Arcane & Knowledge", thai: "ศาสตร์เวทและความรู้", motto: "เข้าใจโลก เพื่อเปลี่ยนแปลงโลก", description: "ใช้ความรู้ การสำรวจแบบแผน และการมองเห็นความเป็นไปได้เพื่อเข้าใจโลก", icon: "✦", color: "#6354b8" },
-  B: { title: "Life & Nature", thai: "ชีวิต ธรรมชาติ และศรัทธา", motto: "ดูแลชีวิต และสร้างเงื่อนไขให้เติบโต", description: "เยียวยา ปกป้อง และสร้างความสมดุลเพื่อให้ชีวิตเติบโต", icon: "❀", color: "#31985c" },
+  B: { title: "Life & Nature", thai: "ชีวิตและธรรมชาติ", motto: "ดูแลชีวิต และสร้างเงื่อนไขให้เติบโต", description: "เยียวยา ปกป้อง และสร้างความสมดุลเพื่อให้ชีวิตเติบโต", icon: "❀", color: "#31985c" },
   C: { title: "Spirit & Occult", thai: "วิญญาณและพลังลี้ลับ", motto: "เชื่อมโยงสิ่งที่มองไม่เห็น", description: "รับฟัง เชื่อมโยง และเปิดพื้นที่ให้เรื่องราวกับพลังที่ถูกมองข้าม", icon: "☾", color: "#8842ac" },
   D: { title: "Mind & Expression", thai: "จิตและการสื่อสาร", motto: "เปลี่ยนมุมมอง เพื่อเปลี่ยนความเป็นไปได้", description: "ใช้ศิลปะ ภาษา และการรับรู้เพื่อสร้างความหมายใหม่", icon: "✧", color: "#d57b28" },
   E: { title: "Magic & Combat", thai: "เวทประยุกต์และการลงมือทำ", motto: "เปลี่ยนพลังให้กลายเป็นการกระทำ", description: "สร้างเครื่องมือ ตัดสินใจ และนำความรู้ไปใช้ในสถานการณ์จริง", icon: "⚒", color: "#cb4b49" }
@@ -76,3 +76,54 @@ const WIZARD_QUOTES = {
   "blood-mage":"เข้าใจต้นทุนของทางเลือก แล้วลงมืออย่างมีความหมาย"
 };
 WIZARD_ARCHETYPES.forEach(type=>{type.quote=WIZARD_QUOTES[type.id];});
+// Post-result invitations by Family. These are exploration prompts, not diagnoses.
+const WIZARD_FAMILY_NEXT = {
+  A: {
+    games: [
+      { title: "Code-to-Learn", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/code-to-learn", note: "ชวนวางแผนและเรียงลำดับคำสั่งให้ภารกิจสำเร็จ สอดคล้องกับการสำรวจว่าสิ่งต่าง ๆ ทำงานอย่างไร" }
+    ],
+    skills: [
+      { title: "การคิดอย่างมีวิจารณญาณ (Critical Thinking)", href: "https://atlas.wizardsoflearning.com/skill/critical-thinking/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "การแก้ปัญหา (Problem-Solving)", href: "https://atlas.wizardsoflearning.com/skill/problem-solving/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
+    ]
+  },
+  B: {
+    games: [
+      { title: "Fish Farmer vs Alien Species", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/fish-farmer-vs-alien-species", note: "เกม 10 นาที ธีมระบบนิเวศและการปรับแผนร่วมกันทั้งโต๊ะ" },
+      { title: "Social Innovation Toolkit", badge: "ชุดกิจกรรมกลุ่ม · ดาวน์โหลดได้", href: "https://product.wizardsoflearning.com/th/products/social-innovation-toolkit", note: "ชุดเครื่องมือ 6 ขั้นตอนที่เริ่มจากระบุคนที่อยากฟังความเห็น" }
+    ],
+    skills: [
+      { title: "การเข้าใจผู้อื่น (Empathy)", href: "https://atlas.wizardsoflearning.com/skill/empathy/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "การร่วมมือ (Cooperation)", href: "https://atlas.wizardsoflearning.com/skill/cooperation/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
+    ]
+  },
+  C: {
+    games: [
+      { title: "Tarot of Learning", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/tarot-of-learning", note: "ชวนย้อนทบทวนเรื่องราว ประสบการณ์ และบทเรียนที่ผ่านมา" }
+    ],
+    skills: [
+      { title: "การมีส่วนร่วม (Participation)", href: "https://atlas.wizardsoflearning.com/skill/participation/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "การเคารพความหลากหลาย (Respect for Diversity)", href: "https://atlas.wizardsoflearning.com/skill/respect-for-diversity/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
+    ]
+  },
+  D: {
+    games: [
+      { title: "Secret Lover", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/secret-lover", note: "เกมเสนอของขวัญและชวนคุยหลังเล่น เทียบมุมมองระหว่างผู้เสนอกับผู้รับ" },
+      { title: "Wizard Hat", badge: "วางขาย · Toolkit", href: "https://product.wizardsoflearning.com/th/products/wizard-hat", note: "ชุดเครื่องมือออกแบบเกมเพื่อสื่อสารเรื่องที่อยากเล่า" }
+    ],
+    skills: [
+      { title: "การสื่อสาร (Communication)", href: "https://atlas.wizardsoflearning.com/skill/communication/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "ความคิดสร้างสรรค์ (Creativity)", href: "https://atlas.wizardsoflearning.com/skill/creativity/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
+    ]
+  },
+  E: {
+    games: [
+      { title: "Wishlist Version 2", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/wishlist-version-2", note: "เกมจัดสรรทรัพยากรและชั่งน้ำหนักทางเลือกภายใต้ข้อจำกัด" },
+      { title: "Net Worth", badge: "วางขาย · 14+", href: "https://product.wizardsoflearning.com/th/products/networth", note: "เกมชั่งน้ำหนักทางเลือกระหว่างเวลา เงินสด และความสุข (เหมาะสำหรับอายุ 14 ปีขึ้นไป)" }
+    ],
+    skills: [
+      { title: "การตัดสินใจ (Decision-Making)", href: "https://atlas.wizardsoflearning.com/skill/decision-making/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "การจัดการตนเอง (Self-Management)", href: "https://atlas.wizardsoflearning.com/skill/self-management/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
+    ]
+  }
+};
