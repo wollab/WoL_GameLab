@@ -168,7 +168,41 @@
       box.append(WizardUI.portrait(t,"alternative-portrait",true),label,$("span","small muted",t.matchScore+" แต้มจับคู่"),WizardUI.icon("arrow"));alt.append(box);
     });
     renderMatrix();
+    renderFamilyNext(winner.family);
     WizardUI.chapters("result-chapters","#result",[["intro","บทนำ"],["statistics","สถิติผลแบบสอบถาม"],["matrix","9 Learning Angles"],["signature","Learning Signature"],["strength","จุดแข็ง"],["nearby","Wizard ใกล้เคียง"],["quest","Growth Quest"]]);
+  }
+  function familyNextLink(item){
+    const a=$("a","family-next-item");
+    a.href=item.href;a.target="_blank";a.rel="noopener noreferrer";
+    const head=$("span","family-next-item-head");
+    head.append($("strong","",item.title));
+    if(item.badge)head.append($("span","family-next-badge",item.badge));
+    a.append(head,$("span","family-next-note",item.note),$("span","sr-only","(เปิดในแท็บใหม่)"));
+    return a;
+  }
+  function familyNextList(items){
+    const list=$("ul","family-next-list");
+    items.forEach(item=>{const li=$("li");li.append(familyNextLink(item));list.append(li);});
+    return list;
+  }
+  function renderFamilyNext(familyId){
+    const wrap=el("family-next-angle"),data=WIZARD_FAMILY_NEXT[familyId];
+    wrap.replaceChildren();
+    if(!data){wrap.hidden=true;return;}
+    wrap.hidden=false;
+    wrap.setAttribute("aria-labelledby","family-next-title");
+    const heading=$("h3","","ลองต่อจากมุมนี้");heading.id="family-next-title";
+    const columns=$("div","family-next-columns");
+    const games=$("div","family-next-group"),skills=$("div","family-next-group");
+    games.append($("p","family-next-label","เกมและผลงานที่ชวนลอง"),familyNextList(data.games));
+    skills.append($("p","family-next-label","หัวข้อทักษะที่ชวนไปสำรวจ"),familyNextList(data.skills));
+    columns.append(games,skills);
+    wrap.append(
+      heading,
+      $("p","family-next-lead","ผลรอบนี้สะท้อนคำตอบของคุณในแบบสอบถามครั้งนี้ ไม่ได้บอกว่าคุณเก่งหรืออ่อนทักษะใด ด้านล่างเป็นเกมและหัวข้อที่ชวนลองเล่นหรือลองอ่านต่อ ตามกลุ่มของ Wizard ที่ได้"),
+      columns,
+      $("p","family-next-close","จะลองตามกลุ่มนี้ หรือเปิดดูกลุ่มอื่นก็ได้ ทุกคนมีวิธีเรียนรู้ได้หลายแบบ และลองใช้มุมใหม่ได้เสมอ")
+    );
   }
   function renderMatrix(){
     const wrap=el("angle-matrix");
