@@ -102,7 +102,7 @@ const WIZARD_FAMILY_NEXT = {
       { title: "Tarot of Learning", badge: "วางขาย", href: "https://product.wizardsoflearning.com/th/products/tarot-of-learning", note: "ชวนย้อนทบทวนเรื่องราว ประสบการณ์ และบทเรียนที่ผ่านมา" }
     ],
     skills: [
-      { title: "การมีส่วนร่วม (Participation)", href: "https://atlas.wizardsoflearning.com/skill/participation/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
+      { title: "การมีส่วนร่วมอย่างมีอิทธิพล (Participation)", href: "https://atlas.wizardsoflearning.com/skill/participation/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" },
       { title: "การเคารพความหลากหลาย (Respect for Diversity)", href: "https://atlas.wizardsoflearning.com/skill/respect-for-diversity/", note: "อ่านว่าทักษะนี้หน้าตาเป็นอย่างไรบนโต๊ะเกม" }
     ]
   },

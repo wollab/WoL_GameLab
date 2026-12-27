@@ -174,7 +174,6 @@
   function familyNextLink(item){
     const a=$("a","family-next-item");
     a.href=item.href;a.target="_blank";a.rel="noopener noreferrer";
-    a.setAttribute("aria-label",item.title+" (เปิดในแท็บใหม่)");
     const head=$("span","family-next-item-head");
     head.append($("strong","",item.title));
     if(item.badge)head.append($("span","family-next-badge",item.badge));
